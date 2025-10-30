@@ -1,0 +1,8 @@
+######################## default configuration ####################
+baseURL = "/"
+title = "Landing Page Demo - Matthew Jamison"
+theme = "omega"
+# google analytics
+google_analytics = "G-XXXXXXXXXX" # example : UA-123-45
+[markup.goldmark.renderer]
+unsafe= true
