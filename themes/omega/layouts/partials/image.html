@@ -1,0 +1,126 @@
+{{- $src := .Src -}}
+{{- $alt := .Alt | default "Image" -}}
+{{- $class := .Class | default "" -}}
+{{- $width := .Width | default "" -}}
+{{- $lazy := .Lazy | default true -}}
+
+{{- $image := resources.Get $src -}}
+
+{{- if $image }}
+  {{- /* Determine if this is a critical image (logo, header) */ -}}
+  {{- $isCritical := or (in $class "logo") (in $class "hamburger") (in $class "navbar") -}}
+
+  {{- /* Process the image for quality */ -}}
+  {{- if (eq $image.MediaType.SubType "png") -}}
+    {{- /* PNG images */ -}}
+    {{- if $isCritical -}}
+      {{- /* Critical PNGs load immediately */ -}}
+      <img
+        src="{{ $image.RelPermalink }}"
+        class="{{ $class }}"
+        alt="{{ $alt }}"
+        {{- if $width }} width="{{ $width }}"{{ end }}
+        decoding="async"
+      >
+    {{- else -}}
+      {{- /* Non-critical PNGs use lazy loading */ -}}
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23f5f5f5' width='200' height='200'/%3E%3C/svg%3E"
+        data-src="{{ $image.RelPermalink }}"
+        class="{{ $class }}"
+        alt="{{ $alt }}"
+        {{- if $width }} width="{{ $width }}"{{ end }}
+        loading="lazy"
+        decoding="async"
+        onerror="this.onerror=null,this.src=this.getAttribute('data-src')"
+      >
+      <script>
+        (function() {
+          const images = document.querySelectorAll('img[data-src]');
+          if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  const img = entry.target;
+                  img.src = img.dataset.src;
+                  img.removeAttribute('data-src');
+                  observer.unobserve(img);
+                }
+              });
+            });
+            images.forEach(img => imageObserver.observe(img));
+          } else {
+            images.forEach(img => {
+              img.src = img.dataset.src;
+            });
+          }
+        })();
+      </script>
+    {{- end }}
+  {{- else if (eq $image.MediaType.SubType "jpeg") -}}
+    {{- /* JPEG images */ -}}
+    {{- if $isCritical -}}
+      {{- /* Critical JPEGs load immediately */ -}}
+      <img
+        src="{{ $image.RelPermalink }}"
+        class="{{ $class }}"
+        alt="{{ $alt }}"
+        {{- if $width }} width="{{ $width }}"{{ end }}
+        decoding="async"
+      >
+    {{- else -}}
+      {{- /* Non-critical JPEGs use lazy loading */ -}}
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23f5f5f5' width='200' height='200'/%3E%3C/svg%3E"
+        data-src="{{ $image.RelPermalink }}"
+        class="{{ $class }}"
+        alt="{{ $alt }}"
+        {{- if $width }} width="{{ $width }}"{{ end }}
+        loading="lazy"
+        decoding="async"
+        onerror="this.onerror=null,this.src=this.getAttribute('data-src')"
+      >
+      <script>
+        (function() {
+          const images = document.querySelectorAll('img[data-src]');
+          if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  const img = entry.target;
+                  img.src = img.dataset.src;
+                  img.removeAttribute('data-src');
+                  observer.unobserve(img);
+                }
+              });
+            });
+            images.forEach(img => imageObserver.observe(img));
+          } else {
+            images.forEach(img => {
+              img.src = img.dataset.src;
+            });
+          }
+        })();
+      </script>
+    {{- end }}
+  {{- else -}}
+    {{- /* Other image types */ -}}
+    <img
+      src="{{ $image.RelPermalink }}"
+      class="{{ $class }}"
+      alt="{{ $alt }}"
+      {{- if $width }} width="{{ $width }}"{{ end }}
+      {{- if (not $isCritical) }} loading="lazy"{{ end }}
+      decoding="async"
+    >
+  {{- end }}
+{{- else }}
+  {{- /* Fallback: image not found */ -}}
+  <img
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23f0f0f0' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23999'%3EMissing%3C/text%3E%3C/svg%3E"
+    class="{{ $class }}"
+    alt="{{ $alt }}"
+    {{- if $width }} width="{{ $width }}"{{ end }}
+  >
+  <!-- Missing image: {{ $src }} -->
+{{- end }}

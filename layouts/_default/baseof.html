@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{ with site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
+{{- partial "head.html" . -}}
+
+
+<body id="body">
+	<!-- Skip to main content link for keyboard navigation -->
+	<a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+	<div class="dividers">
+		<div class="divider"></div>
+		<div class="divider"></div>
+		<div class="divider"></div>
+		<div class="divider"></div>
+		<div class="divider"></div>
+	</div>
+	{{- partial "preloader.html" . -}}
+	{{- partial "header.html" . -}}
+	{{ if not .IsHome }}
+	{{ partial "page-header.html" . }}
+	{{ end }}
+	<main id="main-content">
+		{{- block "main" . }}{{- end }}
+	</main>
+	{{- partial "footer.html" . -}}
+</body>
+
+</html>

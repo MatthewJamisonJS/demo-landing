@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://demo-landing-dxx.pages.dev/sitemap.xml

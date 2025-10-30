@@ -1,0 +1,73 @@
+# Hugo build output
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+.sublime-project
+.sublime-workspace
+*.swp
+*.swo
+*.iml
+.emacs_backup
+*~
+
+# Node modules (if using npm/postcss)
+node_modules/
+package-lock.json
+yarn.lock
+.pnp
+.pnp.js
+
+# Hugo stats and cache
+hugo_stats.json
+.hugo_build.lock
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.*.private
+
+# Build artifacts and temp files
+dist/
+build/
+tmp/
+*.tmp
+
+# Logs and debugging
+*.log
+npm-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Backend tools
+*.jj
+.jj/
+
+# Temporary files
+*.bak
+*.backup
+*.orig
+
+# macOS Jujutsu
+.jj/
+
+# Editor backups
+.vscode/
+.vscode-server/
+.idea/
+*.sublime-workspace
+*.sublime-project

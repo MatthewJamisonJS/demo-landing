@@ -1,0 +1,13 @@
+######################## default configuration ####################
+baseURL = "https://demo-landing-dxx.pages.dev/"
+title = "Landing Page Demo - Matthew Jamison"
+theme = "omega"
+enableRobotsTXT = true
+# google analytics
+google_analytics = "G-XXXXXXXXXX" # example : UA-123-45
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[imaging]
+quality = 80
